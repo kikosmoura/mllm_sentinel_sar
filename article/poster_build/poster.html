@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can a Small General-Purpose Multimodal Language Model Interpret Sentinel-1 SAR? – ICARS 2027 poster</title>
+<style>
+@page { size: 841mm 1189mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 841mm; height: 1189mm;
+  font-family: "Ubuntu", "Liberation Sans", sans-serif;
+  font-size: 18.5pt; line-height: 1.3; color: #1B2A41;
+  background: #EEF2F7;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.poster { width: 841mm; height: 1189mm; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ---------------- header ---------------- */
+header {
+  position: relative; height: 107mm; color: #fff; flex: none;
+  background: #0B1F3A url("figures/banner_mosaic.jpg") center / cover no-repeat;
+}
+header::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(8,24,48,.97) 0%, rgba(8,24,48,.93) 58%, rgba(8,24,48,.62) 100%);
+}
+header .inner { position: relative; display: flex; height: 100%; padding: 9mm 20mm 8mm 20mm; gap: 14mm; }
+header .text { flex: 1; display: flex; flex-direction: column; }
+.tag {
+  display: inline-block; align-self: flex-start; font-size: 15pt; font-weight: 500; letter-spacing: .3pt;
+  background: linear-gradient(90deg, #0FA3B1, #2A6FDB); padding: 1.6mm 6mm; border-radius: 30mm; margin-bottom: 4mm;
+}
+h1 { font-size: 57pt; line-height: 1.05; margin: 0 0 2mm 0; font-weight: 700; letter-spacing: -.5pt; }
+h1 .sar { color: #5FD3E0; }
+.subtitle { font-size: 34pt; font-weight: 300; margin: 0 0 4mm 0; color: #FFD7B5; }
+.authors { font-size: 22pt; font-weight: 500; }
+.affil { font-size: 17pt; font-weight: 300; opacity: .95; margin-top: 1mm; }
+header .qrbox { width: 80mm; align-self: center; background: rgba(255,255,255,.96); border-radius: 6mm; padding: 5mm; text-align: center; color: #0B1F3A; }
+header .qrbox img { width: 60mm; height: 60mm; display: block; margin: 0 auto 2mm; }
+header .qrbox div { font-size: 13pt; line-height: 1.2; }
+
+/* ---------------- main ---------------- */
+main { flex: 1; padding: 6mm 20mm 0 20mm; display: flex; flex-direction: column; gap: 5.5mm; }
+.takeaway {
+  display: grid; grid-template-columns: 1.55fr repeat(4, 1fr); gap: 5mm; align-items: stretch;
+}
+.msg {
+  background: linear-gradient(120deg, #0B1F3A, #17406E); color: #fff; border-radius: 6mm; padding: 5mm 7mm;
+  font-size: 17.5pt; line-height: 1.27; display: flex; flex-direction: column; justify-content: center;
+}
+.msg b { color: #FFB27A; }
+.msg .lbl { font-size: 14pt; letter-spacing: 1.5pt; text-transform: uppercase; color: #5FD3E0; font-weight: 700; margin-bottom: 1.5mm; }
+.kpi { background: #fff; border-radius: 6mm; padding: 4mm 5mm; border-top: 3.2mm solid var(--c); display: flex; flex-direction: column; justify-content: center; }
+.kpi .v { font-size: 34pt; font-weight: 700; color: var(--c); line-height: 1.02; }
+.kpi .d { font-size: 13.8pt; line-height: 1.22; margin-top: 1.5mm; color: #33465E; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; align-items: stretch; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7mm; }
+.col { display: flex; flex-direction: column; gap: 7mm; }
+.card { background: #fff; border-radius: 6mm; padding: 6mm 9mm 6mm 9mm; position: relative; }
+.card h2 {
+  margin: 0 0 3mm 0; font-size: 25pt; line-height: 1.1; font-weight: 700; color: var(--c, #0B1F3A);
+  display: flex; align-items: center; gap: 3.5mm;
+}
+.card h2 .n {
+  flex: none; width: 12mm; height: 12mm; border-radius: 50%; background: var(--c, #0B1F3A); color: #fff;
+  font-size: 19pt; display: inline-flex; align-items: center; justify-content: center;
+}
+.card h3 { margin: 3mm 0 1.5mm 0; font-size: 20.5pt; color: var(--c, #0B1F3A); }
+.card p { margin: 0 0 2.4mm 0; }
+.card p:last-child { margin-bottom: 0; }
+.card.blue { --c: #1F5FBF; } .card.teal { --c: #0E8A94; } .card.purple { --c: #6A3FB5; }
+.card.orange { --c: #C4500C; } .card.green { --c: #1E8E5A; } .card.navy { --c: #0B1F3A; }
+.card { border-left: 2.2mm solid var(--c, #0B1F3A); }
+.small { font-size: 15.3pt; line-height: 1.27; }
+.caption { font-size: 15pt; line-height: 1.26; color: #33465E; margin-top: 2mm; }
+.caption b { color: #1B2A41; }
+.fig { display: block; }
+ul.tight { margin: 0; padding-left: 7mm; }
+ul.tight li { margin-bottom: 1.4mm; }
+.hl { background: linear-gradient(transparent 55%, #FFE2C7 55%); }
+
+/* research questions */
+.rq { display: grid; grid-template-columns: 19mm 1fr; gap: 1.8mm 3mm; align-items: start; margin-top: 2mm; }
+.rq .b { background: var(--c); color: #fff; font-weight: 700; border-radius: 3mm; text-align: center; font-size: 16pt; padding: .8mm 0; }
+.rq div:nth-child(even) { font-size: 17.5pt; line-height: 1.25; }
+
+/* glossary */
+.gloss { display: grid; grid-template-columns: 31mm 1fr; gap: 1.6mm 3mm; font-size: 16.4pt; line-height: 1.25; }
+.gloss dt { font-weight: 700; color: #0E8A94; margin: 0; }
+.gloss dd { margin: 0; }
+
+/* funnel */
+.funnel { display: flex; gap: 2mm; align-items: stretch; margin: 2mm 0 3mm; font-size: 14pt; line-height: 1.18; }
+.funnel > div { flex: 1; border-radius: 3mm; padding: 2.2mm 2.5mm; color: #fff; text-align: center; position: relative; }
+.funnel b { display: block; font-size: 22pt; }
+
+/* chips */
+.chips { display: grid; grid-template-columns: 31mm repeat(4, 1fr); gap: 2mm; align-items: center; }
+.chips img { width: 100%; display: block; border-radius: 1.5mm; }
+.chips .hd { font-size: 13.5pt; font-weight: 700; text-align: center; line-height: 1.12; color: #33465E; }
+.chips .rowlab { font-size: 12.8pt; line-height: 1.15; font-weight: 700; }
+.preds { grid-column: 2 / span 4; display: flex; flex-wrap: wrap; gap: 1.5mm; margin: .5mm 0 2.5mm; font-size: 12.5pt; }
+.preds span { border-radius: 10mm; padding: .5mm 3mm; color: #fff; font-weight: 500; }
+.ok { background: #2A9D6F; } .no { background: #E63946; }
+.formula {
+  background: #F3F0FA; border-radius: 4mm; padding: 3mm 5mm; margin-top: 3mm; font-size: 15.5pt; line-height: 1.28;
+}
+.formula .eq { font-family: "DejaVu Serif", serif; font-size: 19pt; text-align: center; margin: 1mm 0 2mm; color: #3B1F7A; }
+
+/* models */
+.models { display: flex; flex-direction: column; gap: 3mm; }
+.model { border-radius: 4mm; padding: 3mm 4.5mm; border: .6mm solid var(--m); background: color-mix(in srgb, var(--m) 7%, white); }
+.model .t { font-weight: 700; color: var(--m); font-size: 18pt; }
+.model .t small { font-weight: 400; color: #33465E; font-size: 14pt; }
+.model p { font-size: 15.3pt; line-height: 1.26; margin: 1mm 0 0; }
+.chat { display: flex; flex-direction: column; gap: 2mm; margin: 2mm 0 1mm; }
+.bubble { border-radius: 4mm; padding: 2mm 4mm; font-size: 13.4pt; line-height: 1.17; max-width: 92%; }
+.bubble.user { background: #E3EEFB; align-self: flex-start; border-bottom-left-radius: 0; display: flex; gap: 3mm; align-items: center; }
+.bubble.user img { width: 19mm; height: 19mm; border-radius: 1.5mm; flex: none; }
+.bubble.bot { background: #D55E00; color: #fff; align-self: flex-end; font-weight: 700; border-bottom-right-radius: 0; }
+.bubble .who { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 1pt; opacity: .75; font-weight: 700; display: block; }
+.lora { display: flex; gap: 4mm; align-items: center; margin-top: 2mm; }
+.lora svg { flex: none; }
+
+/* bottom */
+.answers { display: grid; grid-template-columns: 19mm 1fr; gap: 2.2mm 3.5mm; font-size: 16.5pt; line-height: 1.27; }
+.answers .b { background: #1E8E5A; color: #fff; font-weight: 700; border-radius: 3mm; text-align: center; font-size: 16pt; padding: .8mm 0; align-self: start; }
+.concl { background: linear-gradient(120deg, #0B1F3A, #1D4E89); color: #fff; border-left: none; }
+.concl h2 { color: #fff; }
+.concl h2 .n { background: #FFB27A; color: #0B1F3A; }
+.concl p { font-size: 17.5pt; line-height: 1.3; }
+.concl b { color: #FFB27A; }
+
+footer {
+  flex: none; margin-top: 6mm; background: #0B1F3A; color: #DDE6F0; padding: 4.5mm 20mm;
+  display: grid; grid-template-columns: 1fr 112mm; gap: 9mm; font-size: 11.2pt; line-height: 1.25;
+}
+footer ol { margin: 0; padding-left: 7mm; columns: 3; column-gap: 8mm; }
+footer li { break-inside: avoid; margin-bottom: .6mm; }
+footer .right { font-size: 12pt; line-height: 1.28; }
+footer .right b { color: #5FD3E0; }
+sup.r { font-size: 62%; color: #6A7C92; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div class="inner">
+    <div class="text">
+      <span class="tag">ICARS 2027 &nbsp;·&nbsp; Session S2 – SAR Remote Sensing and Multi-Sensor Data Integration</span>
+      <h1>Can a Small General-Purpose Multimodal Language Model Interpret <span class="sar">Sentinel-1 SAR</span>?</h1>
+      <div class="subtitle">Low-Rank Adaptation for Surface-Water Classification</div>
+      <div class="authors">Carlos Henrique de Moura Silva</div>
+      <div class="affil">Serpro, São Paulo, Brazil &nbsp;·&nbsp; carlos-henrique.silva@serpro.gov.br</div>
+    </div>
+    <div class="qrbox">
+      <img src="figures/qr_repo.svg" alt="QR code to the code repository">
+      <div><b>Code, data splits &amp; results</b><br>github.com/kikosmoura/<br>mllm_sentinel_sar</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ take-away + KPIs ============ -->
+<section class="takeaway">
+  <div class="msg">
+    <div class="lbl">Take-home message</div>
+    <div>A general-purpose MLLM answers fluently but <b>does not recognize water in radar images out of the box</b>. LoRA makes it discriminate, yet it <b>stays below</b> a Random Forest and a CNN.</div>
+  </div>
+  <div class="kpi" style="--c:#8A8F98"><div class="v">40 / 40</div><div class="d">test chips labeled WATER by the zero-shot MLLM, in all three renderings</div></div>
+  <div class="kpi" style="--c:#D55E00"><div class="v">1.1%</div><div class="d">of SmolVLM weights trained by LoRA (2.9 M of 259 M parameters)</div></div>
+  <div class="kpi" style="--c:#D55E00"><div class="v">0.50→0.68</div><div class="d">balanced accuracy, zero-shot → LoRA; F1 gain +0.052, 95% interval [−0.124, 0.218]</div></div>
+  <div class="kpi" style="--c:#0072B2"><div class="v">0.875 · <span style="color:#009E73">0.800</span></div><div class="d">F1 of the ResNet-18 CNN · Random Forest baselines on the same 40 test chips</div></div>
+</section>
+
+<!-- ============ tier A: introduction ============ -->
+<section class="grid3">
+  <div class="card blue">
+    <h2><span class="n">1</span>Motivation</h2>
+    <p>Sentinel-1 carries a C-band <b>synthetic aperture radar (SAR)</b>, an active microwave sensor that acquires images day and night and through clouds, making it a reference source for surface-water and flood mapping<sup class="r">[6]</sup>.</p>
+    <p>Calm open water reflects the radar pulse away from the sensor and appears <b>dark</b>; rougher land returns more energy and appears brighter. Smooth land and radar shadows, however, can also look dark.</p>
+    <p><b>Multimodal large language models (MLLMs)</b> read an image together with a text instruction and answer in text. They are proposed as general interfaces to Earth observation<sup class="r">[7,8]</sup>, but are pretrained mostly on natural photographs. <span class="hl">Whether their visual skills transfer to radar must be measured, not assumed.</span></p>
+  </div>
+
+  <div class="card blue">
+    <h2><span class="n">2</span>Objective and research questions</h2>
+    <p><b>Objective:</b> test whether a compact general-purpose MLLM separates WATER from NON_WATER Sentinel-1 chips, before and after low-rank adaptation, relative to conventional classifiers.</p>
+    <div class="rq" style="--c:#1F5FBF">
+      <div class="b">RQ1</div><div><b>Zero-shot.</b> Without any training, does the MLLM discriminate WATER from NON_WATER?</div>
+      <div class="b">RQ2</div><div><b>Adaptation.</b> Does LoRA fine-tuning recover discrimination, and how certain is the F1 gain?</div>
+      <div class="b">RQ3</div><div><b>Rendering.</b> How does the image rendering (VV, VH or false color) affect adaptation?</div>
+      <div class="b">RQ4</div><div><b>Baselines.</b> How does the adapted MLLM compare with a Random Forest and a CNN on the same test chips?</div>
+    </div>
+    <p class="small" style="margin-top:2.5mm"><b>Contributions:</b> a reproducible, event-separated protocol; a controlled comparison of three SAR renderings against numerical and visual baselines; paired uncertainty that separates a <i>change in behavior</i> from an <i>established gain</i>.</p>
+  </div>
+
+  <div class="card teal">
+    <h2><span class="n">3</span>Key terms</h2>
+    <dl class="gloss">
+      <dt>SAR</dt><dd>Synthetic aperture radar; measures backscatter, the microwave energy returned to the sensor (in decibels, dB).</dd>
+      <dt>VV / VH</dt><dd>Polarizations: vertical transmit and vertical receive / vertical transmit and horizontal receive.</dd>
+      <dt>MLLM</dt><dd>Multimodal large language model: image + text in, text out.</dd>
+      <dt>SmolVLM</dt><dd>SmolVLM-256M-Instruct, a small open vision-language model (256 million parameters)<sup class="r">[2]</sup>.</dd>
+      <dt>LoRA</dt><dd>Low-Rank Adaptation: fine-tunes a model by learning small low-rank weight updates while the original weights stay frozen<sup class="r">[3]</sup>.</dd>
+      <dt>CNN</dt><dd>Convolutional neural network (here ResNet-18<sup class="r">[4]</sup>).</dd>
+      <dt>F1</dt><dd>Harmonic mean of precision and recall for the positive class, WATER.</dd>
+      <dt>BA</dt><dd>Balanced accuracy: mean recall of WATER and NON_WATER; 0.5 = chance.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ tier B: data and methods ============ -->
+<section class="grid3">
+  <div class="card teal">
+    <h2><span class="n">4</span>Data and event-disjoint split</h2>
+    <p class="small"><b>Sen1Floods11</b><sup class="r">[1]</sup> provides Sentinel-1 chips with hand-labeled water masks from 11 flood events. Each chip has <b>512 × 512 pixels at 10 m pixel spacing</b> (≈ 5 × 5 km) and two bands, VV and VH backscatter in dB. The mask defines the label through the water fraction <i>f</i> = water pixels / valid pixels:</p>
+    <div class="funnel">
+      <div style="background:#5B6B7F"><b>441</b>valid chips</div>
+      <div style="background:#D9A441"><b>148</b>NON_WATER<br><i>f</i> ≤ 1%</div>
+      <div style="background:#1F77B4"><b>120</b>WATER<br><i>f</i> ≥ 10%</div>
+      <div style="background:#AEB6C1"><b>173</b>ambiguous, excluded</div>
+    </div>
+    <p class="small"><b>Event-disjoint split:</b> each flood event belongs to only one subset, so the test chips (Somalia, Sri Lanka) come from places and dates never seen in training or model selection, limiting leakage between neighboring, correlated chips.</p>
+    <img class="fig" src="figures/map_split.svg" style="width:239mm" alt="Map of flood events by split">
+    <img class="fig" src="figures/split_bars.svg" style="width:239mm; margin-top:1mm" alt="Chips per split and class">
+  </div>
+
+  <div class="card purple">
+    <h2><span class="n">5</span>From radar backscatter to images</h2>
+    <p class="small">The MLLM and the CNN need 8-bit images, so the chips were rendered in three ways: <b>VV</b> and <b>VH</b> as gray-scale images, and a <b>false-color composite</b> (pseudo-RGB) with red = VV, green = VH, blue = VV − VH.</p>
+    <div class="chips">
+      <div></div><div class="hd">VV</div><div class="hd">VH</div><div class="hd">False color</div><div class="hd">Reference mask</div>
+      <div class="rowlab" style="color:#1F77B4">WATER<br><span style="font-weight:400">Sri Lanka<br>31% water</span></div>
+      <img src="figures/chips/Sri-Lanka_916628_vv.png" alt=""><img src="figures/chips/Sri-Lanka_916628_vh.png" alt="">
+      <img src="figures/chips/Sri-Lanka_916628_pseudo_rgb.png" alt=""><img src="figures/chips/Sri-Lanka_916628_mask.png" alt="">
+      <div class="preds"><span class="ok">Random Forest ✓</span><span class="ok">ResNet-18 ✓</span><span class="ok">Zero-shot ✓</span><span class="ok">LoRA ✓</span></div>
+      <div class="rowlab" style="color:#B9831F">NON_WATER<br><span style="font-weight:400">Sri Lanka<br>0% water</span></div>
+      <img src="figures/chips/Sri-Lanka_52223_vv.png" alt=""><img src="figures/chips/Sri-Lanka_52223_vh.png" alt="">
+      <img src="figures/chips/Sri-Lanka_52223_pseudo_rgb.png" alt=""><img src="figures/chips/Sri-Lanka_52223_mask.png" alt="">
+      <div class="preds"><span class="ok">Random Forest ✓</span><span class="ok">ResNet-18 ✓</span><span class="no">Zero-shot ✗</span><span class="no">LoRA ✗</span></div>
+    </div>
+    <p class="caption" style="margin-top:0">Two test chips (mask: <span style="color:#1F77B4;font-weight:700">water</span>, <span style="color:#B9831F;font-weight:700">land</span>). In the NON_WATER chip, dark land resembles water and misleads both MLLM variants (false-color input).</p>
+    <div class="formula">
+      Each band is contrast-stretched <b>per chip</b> to gray levels 0–255:
+      <div class="eq"><i>u</i> = round[ 255 · clip( (<i>x</i> − <i>q</i><sub>2</sub>) / (<i>q</i><sub>98</sub> − <i>q</i><sub>2</sub>), 0, 1 ) ]</div>
+      <i>x</i>: backscatter of a valid pixel (dB); <i>q</i><sub>2</sub>, <i>q</i><sub>98</sub>: 2nd and 98th percentiles of that band within the chip; <i>u</i>: output gray level. NoData pixels are set to 0.
+    </div>
+  </div>
+
+  <div class="card purple">
+    <h2><span class="n">6</span>Models compared</h2>
+    <p class="small">All models use the same 188 training and 40 validation chips; the 40 test chips are used only once, for the final evaluation.</p>
+    <div class="models">
+      <div class="model" style="--m:#009E73">
+        <div class="t">Random Forest<sup class="r">[5]</sup> <small>— numerical baseline</small></div>
+        <p>500 decision trees with balanced class weights. Input: 24 statistics per chip from the dB values — mean, standard deviation, minimum, maximum, median and 10th, 25th, 75th and 90th percentiles of VV and VH, plus mean, standard deviation and median of VV − VH and VV / VH.</p>
+      </div>
+      <div class="model" style="--m:#0072B2">
+        <div class="t">ResNet-18 CNN<sup class="r">[4]</sup> <small>— visual baseline</small></div>
+        <p>Pretrained on ImageNet photographs<sup class="r">[10]</sup>; false-color chips resized to 224 × 224 pixels, random flips. A new two-class output layer is trained, then also the last residual block; best epoch (7 of 12) chosen by validation BA.</p>
+      </div>
+      <div class="model" style="--m:#D55E00">
+        <div class="t">SmolVLM-256M-Instruct<sup class="r">[2]</sup> <small>— general-purpose MLLM</small></div>
+        <div class="chat">
+          <div class="bubble user"><img src="figures/chips/Sri-Lanka_916628_pseudo_rgb.png" alt="">
+            <div><span class="who">Instruction (identical for every chip)</span>This image is a visual representation derived from Sentinel-1 SAR data.<br>Classify it according to the presence of surface water.<br>Answer with exactly one label:<br>WATER<br>NON_WATER</div></div>
+          <div class="bubble bot"><span class="who">Model answer</span>WATER</div>
+        </div>
+        <p>Deterministic decoding; only the exact labels are accepted — all 320 test answers were valid.</p>
+        <div class="lora">
+          <svg width="74mm" height="38mm" viewBox="0 0 195 100" font-family="Ubuntu" font-size="9">
+            <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#33465E"/></marker></defs>
+            <text x="2" y="54" font-size="11" font-weight="700" fill="#1B2A41">x</text>
+            <line x1="12" y1="50" x2="30" y2="30" stroke="#33465E" stroke-width="1.4" marker-end="url(#ar)"/>
+            <line x1="12" y1="50" x2="30" y2="74" stroke="#33465E" stroke-width="1.4" marker-end="url(#ar)"/>
+            <rect x="34" y="4" width="62" height="44" rx="4" fill="#C9CED6"/>
+            <text x="65" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2A41">W</text>
+            <text x="65" y="39" text-anchor="middle" font-size="9.5" fill="#1B2A41">frozen</text>
+            <rect x="34" y="62" width="12" height="34" rx="2" fill="#F2A65A"/>
+            <text x="40" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">A</text>
+            <rect x="52" y="73" width="44" height="12" rx="2" fill="#D55E00"/>
+            <text x="74" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">B</text>
+            <text x="65" y="59" text-anchor="middle" font-size="8.5" fill="#D55E00" font-weight="700">rank 8, trainable</text>
+            <line x1="98" y1="26" x2="126" y2="46" stroke="#33465E" stroke-width="1.4" marker-end="url(#ar)"/>
+            <line x1="98" y1="79" x2="126" y2="56" stroke="#33465E" stroke-width="1.4" marker-end="url(#ar)"/>
+            <circle cx="134" cy="51" r="8" fill="#fff" stroke="#33465E" stroke-width="1.4"/>
+            <text x="134" y="55" text-anchor="middle" font-size="13" fill="#33465E">+</text>
+            <line x1="143" y1="51" x2="158" y2="51" stroke="#33465E" stroke-width="1.4" marker-end="url(#ar)"/>
+            <text x="162" y="49" font-size="10" font-weight="700" fill="#1B2A41">Wx</text>
+            <text x="160" y="61" font-size="10" font-weight="700" fill="#D55E00">+ BAx</text>
+          </svg>
+          <p style="margin:0"><b>LoRA</b><sup class="r">[3]</sup> adds trainable low-rank matrices to the attention and feed-forward layers: <b>2.9 M of 259 M parameters (1.1%)</b>. One pass over the training chips; loss on the answer word only; checkpoint chosen by validation loss; same settings for all renderings.</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption">All training ran on a CPU-only workstation (no GPU): LoRA ≈ 14–15 min per rendering, ResNet-18 ≈ 2.4 min.</p>
+  </div>
+</section>
+
+<!-- ============ results ============ -->
+<section class="grid2">
+  <div class="card orange">
+    <h2><span class="n">7</span>Results · test performance (40 chips)</h2>
+    <img class="fig" src="figures/metrics.svg" style="width:375mm" alt="Metrics by model">
+    <p class="caption"><b>Both supervised baselines exceed the adapted MLLM.</b> Whiskers: 95% bootstrap intervals (1,000 chip resamples) for BA and F1. Zero-shot SmolVLM reaches perfect recall only because it never predicts NON_WATER.</p>
+  </div>
+  <div class="card orange">
+    <h2><span class="n">8</span>Results · confusion matrices</h2>
+    <img class="fig" src="figures/confusion.svg" style="width:375mm" alt="Confusion matrices">
+    <p class="caption"><b>Zero-shot: every chip is WATER</b> (23 false positives). LoRA (false color) correctly rejects 15 of 23 NON_WATER chips but misses 5 WATER chips. Random Forest and ResNet-18 raise one false alarm each; ResNet-18 finds two more WATER chips.</p>
+  </div>
+</section>
+
+<section class="card orange">
+  <h2><span class="n">9</span>Results · chip-by-chip decisions on the event-disjoint test set</h2>
+  <img class="fig" src="figures/per_chip.svg" style="width:783mm" alt="Per-chip decisions">
+  <p class="caption"><b>Adaptation changes behavior differently per rendering.</b> VH remains WATER-biased (38 of 40 answers WATER); VV becomes conservative (3 false alarms but 8 misses). Two of the three ResNet-18 misses are almost fully flooded chips (≥ 97% water), plausibly because per-chip contrast stretching removes the absolute low-backscatter level that the Random Forest still sees in dB.</p>
+</section>
+
+<section class="grid3">
+  <div class="card orange">
+    <h2><span class="n">10</span>Does the rendering matter?</h2>
+    <img class="fig" src="figures/ablation.svg" style="width:239mm" alt="Rendering ablation">
+    <p class="caption">VV gives the highest BA (0.699), false color the highest F1 (0.649); VH barely moves. A single training run: the ranking is exploratory, not significant.</p>
+  </div>
+  <div class="card orange">
+    <h2><span class="n">11</span>Paired F1 differences</h2>
+    <img class="fig" src="figures/paired.svg" style="width:239mm" alt="Paired bootstrap differences">
+    <p class="caption"><b>Paired bootstrap</b><sup class="r">[9]</sup>: 100,000 resamples of the 40 test chips, the <i>same</i> chips for both models; 95% percentile intervals, not adjusted for multiple comparisons. Only <b>ResNet-18 − LoRA</b> excludes zero; the LoRA gain is unresolved.</p>
+  </div>
+  <div class="card orange">
+    <h2><span class="n">12</span>Why F1 alone misleads</h2>
+    <img class="fig" src="figures/f1_trap.svg" style="width:239mm" alt="F1 of a constant predictor">
+    <p class="caption">Answering WATER for every chip gives F1 = 2<i>p</i>/(1+<i>p</i>) = 0.596 at the test prevalence <i>p</i> = 0.425. LoRA’s 0.649 is only slightly above this trivial level, so BA and confusion matrices are essential.</p>
+  </div>
+</section>
+
+<!-- ============ discussion / conclusion ============ -->
+<section class="grid3">
+  <div class="card green" style="grid-column: span 2">
+    <h2><span class="n">13</span>Discussion — answers to the research questions</h2>
+    <div class="answers">
+      <div class="b">RQ1</div><div><b>No.</b> Zero-shot SmolVLM labeled all 40 test chips WATER in every rendering (BA = 0.50). Valid, well-formatted answers do not imply radar understanding.</div>
+      <div class="b">RQ2</div><div><b>Partly.</b> LoRA restored two-class decisions (BA 0.50 → 0.68; 27 of 40 correct), but the F1 gain of +0.052 has a 95% interval of [−0.124, 0.218]: a <i>behavioral</i> recovery is observed, a <i>performance</i> gain is not established.</div>
+      <div class="b">RQ3</div><div><b>Trade-offs, no winner.</b> VV favors fewer false alarms, false color more WATER detections, and VH stays biased; the choice depends on the cost of each error type.</div>
+      <div class="b">RQ4</div><div><b>Baselines are stronger.</b> ResNet-18 − LoRA = +0.226 [0.048, 0.429]. Since ResNet-18 succeeds on the <i>same</i> false-color images, the renderings carry class information: the MLLM gap is not explained by the images alone.</div>
+      <div class="b" style="background:#5B6B7F">Limits</div><div class="small">40 test chips from two events; chip-level labels (no water extent, no permanent vs. flood water; 1–10% water chips excluded); one prompt, LoRA setting and seed; unequal training budgets (ResNet-18: 12 epochs, LoRA: 1). <b>Next:</b> larger multi-event test sets, repeated seeds, dB-preserving renderings, SAR-specific vision-language models<sup class="r">[8]</sup>.</div>
+    </div>
+  </div>
+  <div class="card concl">
+    <h2><span class="n">✓</span>Conclusion</h2>
+    <p>A small general-purpose MLLM answers fluently but initially <b>does not discriminate water in Sentinel-1 imagery</b>. LoRA, training 1.1% of the weights, restores two-class decisions, yet its gain is statistically unresolved and it <b>trails both a Random Forest and an ImageNet CNN</b>.</p>
+    <p>Skills learned from natural photographs should not be assumed to transfer to SAR: they must be tested on event-independent data, with confusion matrices and paired uncertainty.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <ol>
+    <li>Bonafilia D. et al. Sen1Floods11: a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1. CVPR Workshops, 2020.</li>
+    <li>Marafioti A. et al. SmolVLM: redefining small and efficient multimodal models. arXiv:2504.05299, 2025.</li>
+    <li>Hu E. J. et al. LoRA: low-rank adaptation of large language models. ICLR, 2022.</li>
+    <li>He K. et al. Deep residual learning for image recognition. CVPR, 2016.</li>
+    <li>Breiman L. Random forests. Machine Learning 45:5–32, 2001.</li>
+    <li>Twele A. et al. Sentinel-1-based flood mapping: a fully automated processing chain. Int. J. Remote Sens. 37(13), 2016.</li>
+    <li>Zhang W. et al. EarthGPT: a universal MLLM for multisensor image comprehension in remote sensing. IEEE TGRS 62, 2024.</li>
+    <li>Ma Q. et al. SARVLM: a vision-language foundation model for semantic understanding in SAR imagery. arXiv:2510.22665, 2026.</li>
+    <li>Bestgen Y. Please, don’t forget the difference and the confidence interval when seeking for the state-of-the-art status. LREC, 2022.</li>
+    <li>Russakovsky O. et al. ImageNet large scale visual recognition challenge. IJCV 115:211–252, 2015.</li>
+  </ol>
+  <div class="right">
+    <b>Data:</b> contains modified Copernicus Sentinel-1 data (Sen1Floods11 hand-labeled subset<sup class="r">[1]</sup>).<br>
+    <b>Code, splits, predictions, figure scripts:</b> github.com/kikosmoura/mllm_sentinel_sar
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

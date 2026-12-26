@@ -1,0 +1,47 @@
+Questions
+1. Is the paper relevant to the scientific scope of the conference?
+yes
+2. Is the contribution clearly stated and well justified?
+no
+3. Does the work demonstrate originality or innovation?
+yes
+4. Are the objectives of the paper clearly defined?
+no
+5. Is the methodology appropriate for addressing the stated objectives?
+no
+6. Are the results clearly presented and adequately analyzed?
+no
+7. Are the conclusions supported by the results?
+no
+8. Are the figures, tables, and charts clear and properly discussed?
+no
+9. Is the quality of the writing adequate for publication?
+no
+10. What is your overall recommendation?
+Reject
+11. Comments for the author
+O trabalho apresenta um uso interessante de IA para classificação de imagens de radar, aplicado ao mapeamento de áreas de água. Entretanto o artigo precisa de muitas alterações para o texto não soar como um relatório técnico, e sim como um artigo científico em que os problemas são apresentados, seguidos de ilustrações das imagens e uma metodologia que o leitor possa compreender. O texto contém muitas partes que misturam código, parâmetros, siglas, sem a devida explicação.
+Abaixo algumas recomendações para que o trabalho seja aprimorado e reenviado para outra conferência, pois o resultado é relevante, e a aplicação importante.
+
+abstract
+apresentar os nomes das siglas, exemplo LoRA, MLLM, SmolVLM
+Não há explicação prévia para "An event-disjoint Sen1Floods11 split"
+
+introduction
+em "Sentinel-1 synthetic aperture radar (SAR) operates when clouds or illumination restrict optical observation." na verdade Sentinel-1 opera sempre, mesmo quando há ausencia de nuvens e iluminação apropriada dos alvos
+nenhuma explicação foi apresentada para 'VV, VH, and pseudo-RGB'
+RQ1, 2, 3, 4 embora dê para deduzir, são siglas não apresentadas
+
+related work
+os parágrafos começam com frases soltas, como se fossem títulos.
+SAR water mapping. Visual transfer learning. etc. -> não é usual
+
+em "u = round[255 clip((x - q2)/(q98 - q2), 0, 1)]" indicar o que é x, o que é u.
+
+em "512 × 512 resolution" não usar o termo resolution e sim matrix size, ou algo do tipo. a resoluçao precisa ser explicada qual é, se é resolução espacial, e aí seria em metros, ou espectral, temporal etc.
+
+RF baseline
+não há nemhuma explicação para os parâmetros, e nem sentido em nomes de variáveis no meio do texto, como n_jobs = -1
+
+MLLM Prompt and LoRA Adaptation
+o texto está muito confuso, mistura inglês com prompt e parâmetros sem cuidado com a leitura.

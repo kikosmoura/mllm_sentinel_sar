@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="677.480315pt" height="130.393701pt" viewBox="0 0 677.480315 130.393701" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T13:08:51.871219</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 130.393701 
+L 677.480315 130.393701 
+L 677.480315 0 
+L 0 0 
+L 0 130.393701 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.29 86.078701 
+L 671.480315 86.078701 
+L 671.480315 6 
+L 93.29 6 
+L 93.29 86.078701 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 93.29 9.639941 
+L 389.436259 9.639941 
+L 389.436259 27.702806 
+L 93.29 27.702806 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #d9a441; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 389.436259 9.639941 
+L 623.532825 9.639941 
+L 623.532825 27.702806 
+L 389.436259 27.702806 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #1f77b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 93.29 37.007918 
+L 149.698811 37.007918 
+L 149.698811 55.070783 
+L 93.29 55.070783 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #d9a441; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 149.698811 37.007918 
+L 206.107622 37.007918 
+L 206.107622 55.070783 
+L 149.698811 55.070783 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #1f77b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 93.29 64.375895 
+L 158.160133 64.375895 
+L 158.160133 82.43876 
+L 93.29 82.43876 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #d9a441; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 158.160133 64.375895 
+L 206.107622 64.375895 
+L 206.107622 82.43876 
+L 158.160133 82.43876 
+z
+" clip-path="url(#p6be02badb2)" style="fill: #1f77b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1e77693267" d="M 0 0 
+L 0 3.5 
+" style="stroke: #1b2a41; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1e77693267" x="93.29" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="93.29" y="103.941826" transform="rotate(-0 93.29 103.941826)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1e77693267" x="163.801014" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="163.801014" y="103.941826" transform="rotate(-0 163.801014 103.941826)">25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m1e77693267" x="234.312028" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="234.312028" y="103.941826" transform="rotate(-0 234.312028 103.941826)">50</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1e77693267" x="304.823042" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="304.823042" y="103.941826" transform="rotate(-0 304.823042 103.941826)">75</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m1e77693267" x="375.334056" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="375.334056" y="103.941826" transform="rotate(-0 375.334056 103.941826)">100</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1e77693267" x="445.84507" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="445.84507" y="103.941826" transform="rotate(-0 445.84507 103.941826)">125</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m1e77693267" x="516.356084" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="516.356084" y="103.941826" transform="rotate(-0 516.356084 103.941826)">150</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1e77693267" x="586.867098" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="586.867098" y="103.941826" transform="rotate(-0 586.867098 103.941826)">175</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m1e77693267" x="657.378112" y="86.078701" style="fill: #1b2a41; stroke: #1b2a41; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="657.378112" y="103.941826" transform="rotate(-0 657.378112 103.941826)">200</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 15px; font-family: 'Ubuntu'; text-anchor: middle; fill: #1b2a41" x="382.385157" y="122.170888" transform="rotate(-0 382.385157 122.170888)">Number of chips</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: end; fill: #0072b2" x="89.79" y="25.241608" transform="rotate(-0 89.79 25.241608)">Training</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11"/>
+     <g id="text_12">
+      <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: end; fill: #e69f00" x="89.79" y="52.634819" transform="rotate(-0 89.79 52.634819)">Validation</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12"/>
+     <g id="text_13">
+      <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: end; fill: #cc3d7a" x="89.79" y="80.002796" transform="rotate(-0 89.79 80.002796)">Test</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 93.29 86.078701 
+L 671.480315 86.078701 
+" style="fill: none; stroke: #5b6b7f; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="241.363129" y="23.694342" transform="rotate(-0 241.363129 23.694342)">105</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="506.484542" y="23.694342" transform="rotate(-0 506.484542 23.694342)">83</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: start; fill: #0072b2" x="629.173707" y="23.694342" transform="rotate(-0 629.173707 23.694342)">188</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="121.494406" y="51.062319" transform="rotate(-0 121.494406 51.062319)">20</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="177.903217" y="51.062319" transform="rotate(-0 177.903217 51.062319)">20</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: start; fill: #e69f00" x="211.748504" y="51.062319" transform="rotate(-0 211.748504 51.062319)">40</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="125.725066" y="78.430296" transform="rotate(-0 125.725066 78.430296)">23</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: middle; fill: #ffffff" x="182.133878" y="78.430296" transform="rotate(-0 182.133878 78.430296)">17</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Ubuntu'; text-anchor: start; fill: #cc3d7a" x="211.748504" y="78.430296" transform="rotate(-0 211.748504 78.430296)">40</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_10">
+     <path d="M 455.405627 55.14186 
+L 483.405627 55.14186 
+L 483.405627 45.34186 
+L 455.405627 45.34186 
+z
+" style="fill: #d9a441; stroke: #d9a441; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: start; fill: #1b2a41" x="494.605627" y="55.14186" transform="rotate(-0 494.605627 55.14186)">NON_WATER (≤1% water)</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 455.405627 75.693423 
+L 483.405627 75.693423 
+L 483.405627 65.893423 
+L 455.405627 65.893423 
+z
+" style="fill: #1f77b4; stroke: #1f77b4; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 14px; font-family: 'Ubuntu'; text-anchor: start; fill: #1b2a41" x="494.605627" y="75.693423" transform="rotate(-0 494.605627 75.693423)">WATER (≥10% water)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6be02badb2">
+   <rect x="93.29" y="6" width="578.190315" height="80.078701"/>
+  </clipPath>
+ </defs>
+</svg>
